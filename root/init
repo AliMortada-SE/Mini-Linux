@@ -1,0 +1,16 @@
+#!/bin/sh
+mount -t proc proc /proc
+mount -t sysfs sys /sys
+mount -t devtmpfs dev /dev
+
+# hostname
+hostname minilinux
+
+# network
+ip link set lo up
+ip link set eth0 up
+ip addr add 10.0.2.15/24 dev eth0
+ip route add default via 10.0.2.2
+echo "nameserver 8.8.8.8" > /etc/resolv.conf
+echo "Welcome to MiniLinux"
+exec setsid cttyhack /bin/sh -l
